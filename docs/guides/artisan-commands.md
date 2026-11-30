@@ -9,6 +9,9 @@
 | `teamleader:connections:rename {from} {to}` | Rename a connection, keeping its credentials and tokens |
 | `teamleader:connections:expect {name} --current` | Pin the account a stored connection must connect to; `--all`, an id, or `--clear` |
 | `teamleader:tokens:refresh` | Renew tokens that expire soon — scheduled every ten minutes by the package. Fails on a refresh that fails in this run; `--strict` also on connections that already needed reauthorization |
+| `teamleader:webhooks:sync` | Register the configured webhook types on every connected connection and remove what is no longer wanted; `--dry-run`, `--suggest` — see [Webhooks](webhooks.md) |
+| `teamleader:webhooks:list` | The webhooks registered on Teamleader, per connection, and whose each is; `--all`, `--json` |
+| `teamleader:webhooks:prune` | Remove webhook receipts older than `keep_days` — scheduled daily by the package when the webhook route exists |
 | `teamleader:health` | Health checks: configuration, authentication, tokens, every connection, API connectivity, rate limits, database, the token cache and dependencies |
 | `teamleader:config:validate` | Validate the configuration and environment |
 | `teamleader:export-uuids` | Print account UUIDs for `config/teamleader.php` |

@@ -4,6 +4,8 @@ namespace McoreServices\TeamleaderSDK;
 
 use Exception;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
@@ -16,6 +18,8 @@ use McoreServices\TeamleaderSDK\Listeners\LogApiTraffic;
 use McoreServices\TeamleaderSDK\Services\ConfigurationValidator;
 use McoreServices\TeamleaderSDK\Tokens\DatabaseTokenStore;
 use McoreServices\TeamleaderSDK\Tokens\TokenStore;
+use McoreServices\TeamleaderSDK\Webhooks\WebhookController;
+use McoreServices\TeamleaderSDK\Webhooks\WebhookUrls;
 
 class TeamleaderServiceProvider extends ServiceProvider
 {
@@ -54,8 +58,8 @@ class TeamleaderServiceProvider extends ServiceProvider
             __DIR__.'/../config/teamleader.php' => config_path('teamleader.php'),
         ], 'teamleader-config');
 
-        // The token table. Run with `php artisan migrate`; publishing is only
-        // needed to change them.
+        // The token, connection and webhook receipt tables. Run with
+        // `php artisan migrate`; publishing is only needed to change them.
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         $this->publishes([
@@ -82,10 +86,17 @@ class TeamleaderServiceProvider extends ServiceProvider
                 Console\Commands\ExportCommand::class,
                 Console\Commands\ImportCommand::class,
                 Console\Commands\CallCommand::class,
+                Console\Commands\WebhooksSyncCommand::class,
+                Console\Commands\WebhooksListCommand::class,
+                Console\Commands\WebhooksPruneCommand::class,
             ]);
         }
 
+        $this->registerWebhookRoute();
+
         $this->scheduleTokenRefresh();
+
+        $this->scheduleWebhookPruning();
 
         $this->registerTrafficLogging();
 
@@ -110,6 +121,42 @@ class TeamleaderServiceProvider extends ServiceProvider
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
             $schedule->command('teamleader:tokens:refresh')
                 ->everyTenMinutes()
+                ->withoutOverlapping()
+                ->onOneServer();
+        });
+    }
+
+    /**
+     * Route::teamleaderWebhooks('/webhooks/teamleader'): one POST route,
+     * `{uri}/{connection}/{token}`, for every connection. Outside CSRF
+     * protection — Teamleader posts from outside the application.
+     */
+    protected function registerWebhookRoute(): void
+    {
+        Router::macro('teamleaderWebhooks', function (string $uri = '/webhooks/teamleader') {
+            /** @var Router $this */
+            return $this->post(rtrim($uri, '/').'/{connection}/{token}', WebhookController::class)
+                ->where(['connection' => '[^/]+', 'token' => '[^/]+'])
+                ->name(WebhookUrls::ROUTE)
+                ->withoutMiddleware([ValidateCsrfToken::class]);
+        });
+    }
+
+    /**
+     * Remove webhook receipts older than teamleader.webhooks.receipts.keep_days,
+     * daily — only in an application that registered the webhook route.
+     */
+    protected function scheduleWebhookPruning(): void
+    {
+        $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
+            if (! config('teamleader.webhooks.receipts.enabled', true)
+                || (int) config('teamleader.webhooks.receipts.keep_days', 30) <= 0
+                || WebhookUrls::route() === null) {
+                return;
+            }
+
+            $schedule->command('teamleader:webhooks:prune')
+                ->daily()
                 ->withoutOverlapping()
                 ->onOneServer();
         });

@@ -109,6 +109,23 @@ Teamleader::assertSent('deals.create', fn (array $body) => $body['title'] === 'B
 </code-snippet>
 @endverbatim
 
+### Webhooks
+
+Do not write a webhook controller, a token check or a duplicate filter: the SDK ships them. Register the route once, list the types in config, run `php artisan teamleader:webhooks:sync`, and listen to the typed events in `McoreServices\TeamleaderSDK\Webhooks\Events` (`InvoiceBooked`, `DealWon`, … — the class name follows the type; `WebhookReceived` fires for every delivery). Listeners run on the queue, must fetch the record with `info()` (the payload has only type, account and subject), and must be safe to run twice.
+
+@verbatim
+<code-snippet name="Receiving Teamleader webhooks" lang="php">
+// routes/api.php
+Route::teamleaderWebhooks('/webhooks/teamleader');
+
+// config/teamleader.php: 'webhooks' => ['types' => ['invoice.paymentRegistered']]
+
+Event::listen(function (InvoicePaymentRegistered $event) {
+    $invoice = $event->sdk()->invoices()->info($event->subjectId); // on $event->connection
+});
+</code-snippet>
+@endverbatim
+
 ### Monitoring
 
 To see Teamleader traffic in Laravel Pulse, do not write a custom recorder or wrap calls with `Http::`: the SDK ships `McoreServices\TeamleaderSDK\Pulse\Recorders\TeamleaderRequests` and `TeamleaderCallers` (add them to `recorders` in `config/pulse.php`) and the cards `<livewire:teamleader.requests />`, `<livewire:teamleader.connections />` and `<livewire:teamleader.callers />`. Pulse's own *Slow Outgoing Requests* card does not see SDK traffic. For alerts, listen to the SDK events (`TokenRefreshFailed` with `reauthorizationRequired`, `RequestFailed`) instead.
@@ -116,6 +133,6 @@ To see Teamleader traffic in Laravel Pulse, do not write a custom recorder or wr
 ### Known API quirks
 
 - Invoice grouped lines without a section title must omit the `section` key entirely; `null` and `''` are rejected.
-- Webhook payloads carry the entity id at `subject.id`, not `data.id`.
+- Webhook payloads carry only `type`, `account.id` and `subject` (`id`, `type`) — no record, timestamp or delivery id; the typed events expose them as `subjectId`, `subjectType` and `accountId`.
 - Select custom fields take the option label: use `Teamleader::customFields()->selectValue($fieldId, $optionIdOrLabel)`.
 - `files()->upload()` / `download()` only return a temporary link; use `uploadFile()`, `downloadContents()` or `downloadTo()` to move the actual bytes.

@@ -169,6 +169,58 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Webhooks
+    |--------------------------------------------------------------------------
+    |
+    | Receiving: add Route::teamleaderWebhooks('/webhooks/teamleader') to your
+    | routes. Every connection gets its own URL, with a token derived from
+    | APP_KEY (or `secret`). Each delivery fires a Laravel event on a queue.
+    |
+    | Registering: `php artisan teamleader:webhooks:sync` registers `types` on
+    | every connected connection — or the list under `connections.{name}` —
+    | and removes types and old URLs of this application that are no longer
+    | wanted. Webhooks registered by anything else are never touched.
+    |
+    */
+    'webhooks' => [
+        // Event types to register on every connection, e.g. 'invoice.booked'.
+        // `php artisan teamleader:webhooks:sync --suggest` lists the types your
+        // listeners handle.
+        'types' => [],
+
+        // Per connection, instead of `types`: 'brand-a' => ['invoice.paymentRegistered'].
+        // An empty list registers nothing on that connection.
+        'connections' => [],
+
+        // The public URL the route is reached on, when it is not APP_URL — an
+        // https tunnel in development, say. {connection}/{token} is appended.
+        'url' => env('TEAMLEADER_WEBHOOKS_URL'),
+
+        // Key for the token in each URL. Empty: APP_KEY. Changing it changes
+        // every URL; run teamleader:webhooks:sync afterwards.
+        'secret' => env('TEAMLEADER_WEBHOOKS_SECRET'),
+
+        // Where the job that fires the events runs. Null: the application's default.
+        'queue_connection' => env('TEAMLEADER_WEBHOOKS_QUEUE_CONNECTION'),
+        'queue' => env('TEAMLEADER_WEBHOOKS_QUEUE'),
+
+        // A delivery identical to one still waiting in the queue (same
+        // connection, type and subject) is merged into it. The cache store for
+        // that lock (null: the default store), and how long the lock lives
+        // when a job never starts.
+        'lock_store' => env('TEAMLEADER_WEBHOOKS_LOCK_STORE'),
+        'pending_ttl' => env('TEAMLEADER_WEBHOOKS_PENDING_TTL', 600),
+
+        // Every delivery is stored in teamleader_webhook_receipts, with what
+        // became of it. Pruned daily after keep_days (0: never).
+        'receipts' => [
+            'enabled' => env('TEAMLEADER_WEBHOOKS_RECEIPTS', true),
+            'keep_days' => env('TEAMLEADER_WEBHOOKS_KEEP_DAYS', 30),
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Teamleader Variables
     |--------------------------------------------------------------------------
     |

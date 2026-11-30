@@ -39,7 +39,8 @@
         "spec:baseline": "@php bin/spec-audit --write-baseline",
         "spec:check": "@php bin/spec-audit --check",
         "docs:build": "@php bin/docs",
-        "docs:check": "@php bin/docs --check"
+        "docs:check": "@php bin/docs --check",
+        "webhooks:events": "@php bin/webhook-events"
     },
     "autoload": {
         "psr-4": {
