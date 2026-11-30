@@ -38,8 +38,8 @@ throw before the request is sent.
 | Constant | Values |
 |---|---|
 | `CREATE_FIELDS` | `subject`, `content`, `notify` |
-| `CREATE_SUBJECT_TYPES` | `company`, `contact`, `creditNote`, `deal`, `invoice`, `meeting`, `nextgenProject`, `product`, `quotation`, `subscription` |
-| `LIST_SUBJECT_TYPES` | `company`, `contact`, `creditNote`, `deal`, `invoice`, `meeting`, `nextgenProject`, `product`, `project`, `quotation`, `subscription` |
+| `CREATE_SUBJECT_TYPES` | `company`, `contact`, `creditNote`, `deal`, `incomingCreditNote`, `incomingInvoice`, `invoice`, `meeting`, `nextgenProject`, `product`, `quotation`, `receipt`, `subscription` |
+| `LIST_SUBJECT_TYPES` | `company`, `contact`, `creditNote`, `deal`, `incomingCreditNote`, `incomingInvoice`, `invoice`, `meeting`, `nextgenProject`, `product`, `project`, `quotation`, `receipt`, `subscription` |
 | `UPDATE_FIELDS` | `content` |
 
 ## Methods
