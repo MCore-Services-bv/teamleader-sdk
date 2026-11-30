@@ -23,6 +23,10 @@ redacted before the event is created.
 | `RateLimitWaited` | The SDK held a request back to stay inside the rate limit | `waitedMs`, `usagePercentage`, `endpoint`, `gaveUp` |
 | `TokenRefreshed` | The access token was refreshed and stored | `expiresIn` |
 | `TokenRefreshFailed` | A refresh failed | `reason`, `statusCode`, `reauthorizationRequired` |
+| `WebhookRefused` | A call to the webhook route was refused: wrong token, unknown connection, no type, or another account's event (since v3.8) | `reason`, `ip`, `type`, `accountId`, `expectedAccountId` |
+
+The webhook deliveries themselves are events too, in
+`McoreServices\TeamleaderSDK\Webhooks\Events` — see [Webhooks](webhooks.md).
 
 `RequestFailed` fires whether `TEAMLEADER_THROW_EXCEPTIONS` is on or off, so a
 listener sees every failure either way.

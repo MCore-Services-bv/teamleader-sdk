@@ -50,6 +50,7 @@ consistent interface — for one Teamleader account or many.
 - **Typed Exceptions by Default** — a failed request throws an exception with an actionable message
 - **Events** — for every request, response, failure, rate-limit wait and token refresh, plus optional request logging
 - **Laravel Pulse Cards** — Teamleader traffic, failures, rate-limit waits and connections that need reconnecting on your Pulse dashboard, plus which routes and jobs spend their time on Teamleader
+- **Webhook Receiver** — one route for every connection, a typed Laravel event per webhook type, forged or misrouted calls refused, and `teamleader:webhooks:sync` to register them
 - **Test Fake** — `Teamleader::fake()` records requests instead of sending them, with assertions per endpoint and connection
 - **Resource Introspection** — Query any resource's capabilities programmatically
 - **AI Agent Guidelines** — ships [Laravel Boost](https://laravel.com/docs/boost) guidelines, so Claude Code, Cursor and Copilot use the SDK correctly
@@ -589,31 +590,34 @@ recorded. See
 
 ## 🪝 Webhooks
 
-```php
-Teamleader::webhooks()->register('https://your-app.com/webhooks/teamleader', [
-    'invoice.booked',
-    'invoice.peppolSubmissionSucceeded',
-    'invoice.peppolSubmissionFailed',
-    'deal.won',
-]);
+One route receives every connection's webhooks; each delivery arrives as a
+typed Laravel event on the right connection.
 
-// Or a whole category at once
-$types = Teamleader::webhooks()->getInvoiceEventTypes();
-Teamleader::webhooks()->register('https://your-app.com/webhooks/teamleader', $types);
+```php
+// routes/api.php
+Route::teamleaderWebhooks('/webhooks/teamleader');
+
+// config/teamleader.php
+'webhooks' => ['types' => ['invoice.booked', 'invoice.paymentRegistered']],
 ```
 
-The payload carries the entity id at `subject.id`, not `data.id`:
+```bash
+php artisan migrate                       # teamleader_webhook_receipts
+php artisan teamleader:webhooks:sync      # register the types on every connection
+```
 
 ```php
-Route::post('/webhooks/teamleader', function (Request $request) {
-    ProcessTeamleaderEvent::dispatch(
-        $request->input('type'),
-        $request->input('subject.id')
-    );
+use McoreServices\TeamleaderSDK\Webhooks\Events\InvoicePaymentRegistered;
 
-    return response()->json(['status' => 'received']);
+Event::listen(function (InvoicePaymentRegistered $event) {
+    $invoice = $event->sdk()->invoices()->info($event->subjectId);   // on $event->connection
 });
 ```
+
+Each connection's URL carries a token derived from `APP_KEY`; a wrong token or
+another account's event is refused. The route answers at once and the
+listeners run on a queue. A delivery identical to one still waiting in the
+queue is merged into it. See [Webhooks](https://hub.mcore-services.be/docs/teamleader-sdk/guides/webhooks).
 
 ---
 
@@ -673,6 +677,8 @@ php artisan teamleader:connections:list
 php artisan teamleader:connections:remove
 php artisan teamleader:connections:rename    # Keeps credentials and tokens
 php artisan teamleader:connections:expect    # Pin the account a connection must connect to
+php artisan teamleader:webhooks:sync         # Register the configured webhook types on every connection
+php artisan teamleader:webhooks:list         # What is registered, and whose it is
 php artisan teamleader:resources             # Every resource and what it supports
 php artisan teamleader:export-uuids          # Export reference UUIDs
 ```
@@ -771,10 +777,10 @@ The MIT License (MIT). See [LICENSE.md](LICENSE.md).
 - [x] Connection management: rename, expected account, account ids (v3.2)
 - [x] Laravel Boost guidelines for AI coding agents (v3.3)
 - [x] Laravel Pulse recorders and cards (v3.4)
-- [ ] Webhook receiver: typed events per connection, duplicate protection, `webhooks:sync` (v3.5)
-- [ ] Upsert helper for bulk writes, with id mapping (v3.5)
-- [ ] Incremental sync and reconciliation (v3.6)
-- [ ] Cached lookups for reference data (v3.6)
+- [x] Webhook receiver: typed events per connection, duplicate merging, `webhooks:sync` (v3.8)
+- [ ] Upsert helper for bulk writes, with id mapping
+- [ ] Incremental sync and reconciliation
+- [ ] Cached lookups for reference data
 
 ---
 

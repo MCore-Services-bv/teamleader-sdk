@@ -31,6 +31,7 @@ use McoreServices\TeamleaderSDK\Services\TeamleaderErrorHandler;
 use McoreServices\TeamleaderSDK\Services\TokenService;
 use McoreServices\TeamleaderSDK\Traits\DispatchesEvents;
 use McoreServices\TeamleaderSDK\Traits\SanitizesLogData;
+use McoreServices\TeamleaderSDK\Webhooks\WebhookUrls;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
@@ -394,6 +395,16 @@ class TeamleaderSDK
     public function getConnectionConfig(): ConnectionConfig
     {
         return $this->connectionConfig;
+    }
+
+    /**
+     * The URL Teamleader calls with this connection's webhooks — what
+     * `teamleader:webhooks:sync` registers. Needs Route::teamleaderWebhooks()
+     * or teamleader.webhooks.url.
+     */
+    public function webhookUrl(): string
+    {
+        return WebhookUrls::for($this->connectionConfig->name);
     }
 
     /**

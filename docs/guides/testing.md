@@ -130,3 +130,24 @@ Teamleader::bulk()->create('companies', $rows)->dispatch(chunk: 50, queueConnect
 
 Bus::assertBatched(fn ($batch) => $batch->jobs->count() === 2);
 ```
+
+## Webhook listeners
+
+Fire the typed event the way the receiver builds it, with the fake answering
+the requests your listener makes:
+
+```php
+use McoreServices\TeamleaderSDK\Webhooks\Events\InvoicePaymentRegistered;
+
+Teamleader::fake(['invoices.info' => ['data' => ['id' => 'inv-1', 'payment_status' => 'paid']]]);
+
+event(InvoicePaymentRegistered::fromPayload('brand-a', [
+    'type' => 'invoice.paymentRegistered',
+    'account' => ['id' => 'account-1', 'type' => 'account'],
+    'subject' => ['id' => 'inv-1', 'type' => 'invoice'],
+]));
+
+Teamleader::connection('brand-a')->assertSent('invoices.info');
+```
+
+See [Webhooks](webhooks.md#testing-your-listeners) to test the route as well.

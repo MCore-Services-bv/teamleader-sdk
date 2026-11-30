@@ -26,6 +26,12 @@ three OAuth credentials are required.
 | `TEAMLEADER_LOG_CHANNEL` | — | Log channel for SDK output; unset uses your default channel |
 | `TEAMLEADER_LOG_REQUESTS` | `false` | Log every request body at debug level |
 | `TEAMLEADER_LOG_RESPONSES` | `false` | Log every response body at debug level |
+| `TEAMLEADER_WEBHOOKS_URL` | — | Public base URL of the webhook route when it is not `APP_URL` |
+| `TEAMLEADER_WEBHOOKS_SECRET` | — | Key for the webhook URL tokens; unset uses `APP_KEY` |
+| `TEAMLEADER_WEBHOOKS_QUEUE` / `_QUEUE_CONNECTION` | — | Where webhook listeners run; unset uses the defaults |
+| `TEAMLEADER_WEBHOOKS_KEEP_DAYS` | `30` | Days to keep webhook receipts |
+
+The webhook settings are described in [Webhooks](../guides/webhooks.md#configuration).
 
 See [Events and Logging](../guides/events-and-logging.md). Tokens and secrets
 are redacted from all SDK log output.

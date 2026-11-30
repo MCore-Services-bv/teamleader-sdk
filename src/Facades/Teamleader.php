@@ -110,6 +110,7 @@ use RuntimeException;
  * @method static int getApiCallCount()
  * @method static array getApiCalls()
  * @method static void resetApiCallStats()
+ * @method static string webhookUrl()
  *
  * General
  * @method static ClosingDays closingDays()
