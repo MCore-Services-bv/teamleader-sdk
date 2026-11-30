@@ -1,6 +1,6 @@
 {
   "_comment": "Generated — do not edit by hand. See generate-spec-fixtures.mjs.",
-  "specification_version": "1.247.0",
+  "specification_version": "1.251.0",
   "endpoints": {
     "orders.list": {
       "request": {

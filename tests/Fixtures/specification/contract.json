@@ -1,6 +1,6 @@
 {
   "_comment": "Generated — do not edit by hand. See generate-spec-fixtures.mjs.",
-  "specification_version": "1.247.0",
+  "specification_version": "1.251.0",
   "endpoint_count": 292,
   "endpoints": {
     "accounts.projects-v2-status": {
@@ -9157,11 +9157,14 @@
             "contact",
             "creditNote",
             "deal",
+            "incomingCreditNote",
+            "incomingInvoice",
             "invoice",
             "meeting",
             "nextgenProject",
             "product",
             "quotation",
+            "receipt",
             "subscription"
           ],
           "notify[].type": [
@@ -9258,12 +9261,15 @@
             "contact",
             "creditNote",
             "deal",
+            "incomingCreditNote",
+            "incomingInvoice",
             "invoice",
             "meeting",
             "nextgenProject",
             "product",
             "project",
             "quotation",
+            "receipt",
             "subscription"
           ]
         }
@@ -9282,7 +9288,7 @@
           "data[].content": "string",
           "data[].subject": "object",
           "data[].subject.id": "string",
-          "data[].subject.type": "string, enum: company|contact|creditNote|deal|invoice|meeting|nextgenProject|product|project|quotation|subscription",
+          "data[].subject.type": "string, enum: company|contact|creditNote|deal|incomingCreditNote|incomingInvoice|invoice|meeting|nextgenProject|product|project|quotation|receipt|subscription",
           "data[].added_at": "string"
         }
       }

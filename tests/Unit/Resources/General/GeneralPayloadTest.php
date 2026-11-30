@@ -17,6 +17,7 @@ use McoreServices\TeamleaderSDK\Resources\General\Users;
 use McoreServices\TeamleaderSDK\Resources\General\UserSchedules;
 use McoreServices\TeamleaderSDK\Resources\General\WorkTypes;
 use McoreServices\TeamleaderSDK\Tests\ResourceTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Payload tests for the General category, against specification 1.221.0.
@@ -169,6 +170,37 @@ final class GeneralPayloadTest extends ResourceTestCase
         $this->resource(Notes::class)->forSubject('project', self::UUID);
 
         $this->assertLastBody(['filter' => ['subject' => ['type' => 'project', 'id' => self::UUID]]]);
+    }
+
+    /**
+     * Specification 1.251.0 added incoming invoices, incoming credit notes and
+     * receipts as note subjects, on both notes.create and notes.list. The SDK
+     * rejected all three before v3.7.2.
+     */
+    public static function expenseDocumentSubjectTypes(): array
+    {
+        return [
+            'incoming invoice' => ['incomingInvoice'],
+            'incoming credit note' => ['incomingCreditNote'],
+            'receipt' => ['receipt'],
+        ];
+    }
+
+    #[DataProvider('expenseDocumentSubjectTypes')]
+    public function test_notes_can_be_created_on_an_expense_document(string $type): void
+    {
+        $this->resource(Notes::class)->createForSubject($type, self::UUID, 'Text');
+
+        $this->assertLastEndpoint('notes.create');
+        $this->assertLastBody(['subject' => ['type' => $type, 'id' => self::UUID], 'content' => 'Text']);
+    }
+
+    #[DataProvider('expenseDocumentSubjectTypes')]
+    public function test_notes_can_be_listed_on_an_expense_document(string $type): void
+    {
+        $this->resource(Notes::class)->forSubject($type, self::UUID);
+
+        $this->assertLastBody(['filter' => ['subject' => ['type' => $type, 'id' => self::UUID]]]);
     }
 
     public function test_note_update_changes_content_only(): void

@@ -19,12 +19,14 @@ class Notes extends Resource
 
     /** `subject.type` on notes.create — no legacy `project` */
     public const CREATE_SUBJECT_TYPES = [
-        'company', 'contact', 'creditNote', 'deal', 'invoice', 'meeting', 'nextgenProject', 'product', 'quotation', 'subscription',
+        'company', 'contact', 'creditNote', 'deal', 'incomingCreditNote', 'incomingInvoice', 'invoice', 'meeting', 'nextgenProject',
+        'product', 'quotation', 'receipt', 'subscription',
     ];
 
     /** `filter.subject.type` on notes.list — includes legacy `project` */
     public const LIST_SUBJECT_TYPES = [
-        'company', 'contact', 'creditNote', 'deal', 'invoice', 'meeting', 'nextgenProject', 'product', 'project', 'quotation', 'subscription',
+        'company', 'contact', 'creditNote', 'deal', 'incomingCreditNote', 'incomingInvoice', 'invoice', 'meeting', 'nextgenProject',
+        'product', 'project', 'quotation', 'receipt', 'subscription',
     ];
 
     protected string $description = 'Manage notes in Teamleader Focus - attach notes to various entities like companies, contacts, deals, etc.';

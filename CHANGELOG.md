@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.2] - 2026-11-30
+
+Brought in line with `@teamleader/focus-api-specification` **1.251.0**
+(was 1.247.0); 1.248.0 – 1.250.0 changed nothing the SDK uses. Closes #15.
+
+### Fixed
+
+- **Notes: incoming invoices, incoming credit notes and receipts as
+  subjects** (specification 1.251.0). `notes()->create()`,
+  `createForSubject()`, `list()` and `forSubject()` threw on
+  `incomingInvoice`, `incomingCreditNote` and `receipt`, which the API now
+  accepts on both `notes.create` and `notes.list`. They are added to
+  `Notes::CREATE_SUBJECT_TYPES` and `Notes::LIST_SUBJECT_TYPES`.
+
+### Changed
+
+- The spec pin, the fixtures, `API-list-endpoint-contract.md`, the spec-audit
+  baseline and the API reference move to 1.251.0. No breaking changes.
+
 ## [3.7.1] - 2026-11-30
 
 Brought in line with `@teamleader/focus-api-specification` **1.247.0**
