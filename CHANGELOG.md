@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.1] - 2026-11-30
+
+Brought in line with `@teamleader/focus-api-specification` **1.247.0**
+(was 1.246.0). The audit found nothing outside the baseline: both changes in
+1.247.0 are on the API side and already work through the SDK. Closes #14.
+
+### Changed
+
+- **Tasks: the `ids` filter accepts nextgen task IDs** (specification
+  1.247.0). Passing the ID of a task in a nextgen (projects-v2) project to
+  `list(['ids' => [...]])` or `byIds()` returns the task linked to it. The
+  SDK already sent any ID through; only the filter description and the API
+  reference change.
+- **Tasks: `info()` returns `nextgen_task`** (specification 1.247.0): the
+  task in a nextgen project that this task is linked to, as `type` and `id`,
+  or null. The SDK passes the response through unchanged, so it is there
+  without an upgrade; `getResponseStructure()` and the API reference now list
+  it.
+- The spec pin, the fixtures, `API-list-endpoint-contract.md`, the spec-audit
+  baseline and the API reference move to 1.247.0. No breaking changes.
+
 ## [3.7.0] - 2026-11-16
 
 Brought in line with `@teamleader/focus-api-specification` **1.246.0**

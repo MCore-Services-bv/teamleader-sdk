@@ -41,7 +41,7 @@ Passed as the first argument to `list()`. Any other key throws.
 | `customer` | Filter by customer: [type =&gt; contact\|company, id =&gt; uuid] |
 | `due_by` | Tasks due on or before this date (YYYY-MM-DD) |
 | `due_from` | Tasks due on or after this date (YYYY-MM-DD) |
-| `ids` | Array of task UUIDs |
+| `ids` | Array of task UUIDs or nextgen (projects-v2) task UUIDs; a nextgen task ID returns the task linked to it |
 | `milestone_id` | Filter by milestone UUID (old projects module) |
 | `scheduled` | Filter by scheduled status (boolean) |
 | `term` | Search term (searches the description) |
@@ -274,7 +274,7 @@ byIds(array $ids, array $options = []): array
 
 Get tasks by specific IDs
 
-- `$ids` — Array of task UUIDs
+- `$ids` — Array of task UUIDs, or nextgen (projects-v2) task UUIDs to get the tasks linked to them
 - `$options` — Additional options
 
 ### `getResponseStructure()`

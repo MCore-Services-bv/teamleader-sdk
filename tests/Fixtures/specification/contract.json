@@ -1,6 +1,6 @@
 {
   "_comment": "Generated — do not edit by hand. See generate-spec-fixtures.mjs.",
-  "specification_version": "1.246.0",
+  "specification_version": "1.247.0",
   "endpoint_count": 292,
   "endpoints": {
     "accounts.projects-v2-status": {
@@ -17214,6 +17214,9 @@
           "data.ticket": "object",
           "data.ticket.id": "string",
           "data.ticket.type": "unknown",
+          "data.nextgen_task": "object",
+          "data.nextgen_task.id": "string",
+          "data.nextgen_task.type": "unknown",
           "data.custom_fields": "array",
           "data.custom_fields[].definition": "object",
           "data.custom_fields[].definition.type": "string",

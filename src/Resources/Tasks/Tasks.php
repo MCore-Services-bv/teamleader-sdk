@@ -62,7 +62,7 @@ class Tasks extends Resource
     protected array $defaultIncludes = [];
 
     protected array $commonFilters = [
-        'ids' => 'Array of task UUIDs',
+        'ids' => 'Array of task UUIDs or nextgen (projects-v2) task UUIDs; a nextgen task ID returns the task linked to it',
         'user_id' => 'Tasks assigned to this user or to a team they belong to; null for unassigned tasks',
         'milestone_id' => 'Filter by milestone UUID (old projects module)',
         'completed' => 'Filter by completion status (boolean)',
@@ -447,7 +447,8 @@ class Tasks extends Resource
     /**
      * Get tasks by specific IDs
      *
-     * @param  array  $ids  Array of task UUIDs
+     * @param  array  $ids  Array of task UUIDs, or nextgen (projects-v2) task UUIDs to get
+     *                      the tasks linked to them
      * @param  array  $options  Additional options
      */
     public function byIds(array $ids, array $options = []): array
@@ -657,6 +658,7 @@ class Tasks extends Resource
                     'data.deal' => 'Deal object (nullable)',
                     'data.project' => 'Project object (nullable)',
                     'data.ticket' => 'Ticket object (nullable)',
+                    'data.nextgen_task' => 'Linked task in a nextgen (projects-v2) project: type and id (nullable)',
                     'data.custom_fields' => 'Array of custom field values',
                     'data.priority' => 'Priority level (A, B, C, or D)',
                 ],
