@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.8.0] - 2026-12-14
+
+**Webhooks received for you.** One route serves every connection, each
+delivery arrives as a typed Laravel event on the right connection, and
+`teamleader:webhooks:sync` registers the types you want.
+
+3.8.0 is 3.8.0-beta.1 without changes. Before release it ran two weeks in
+production on a six-connection application, receiving live deliveries. The
+3.8.0-beta.1 entry below lists every change. Nothing changes for an
+application until it adds `Route::teamleaderWebhooks()`; run
+`php artisan migrate` for the `teamleader_webhook_receipts` table.
+
 ## [3.8.0-beta.1] - 2026-11-30
 
 Webhooks received for you: one route for every connection, a typed Laravel
