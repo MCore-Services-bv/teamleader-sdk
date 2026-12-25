@@ -69,9 +69,11 @@ class Webhooks extends Resource
         'meeting.updated',
         'milestone.created',
         'milestone.updated',
+        'nextgenProject.assigned',
         'nextgenProject.closed',
         'nextgenProject.created',
         'nextgenProject.deleted',
+        'nextgenProject.unassigned',
         'nextgenProject.updated',
         'nextgenTask.completed',
         'nextgenTask.created',
@@ -141,8 +143,8 @@ class Webhooks extends Resource
     /**
      * Webhook event types accepted by webhooks.register and webhooks.unregister.
      *
-     * Verified complete against @teamleader/focus-api-specification v1.197.0 on
-     * 2026-08-17: 95 types, exact match in both directions.
+     * Verified complete against @teamleader/focus-api-specification v1.261.0 on
+     * 2026-12-25: 97 types, exact match in both directions.
      *
      * Note the two project families — `project.*` for the legacy project system
      * and `nextgenProject.*` for the current one. See the Projects and

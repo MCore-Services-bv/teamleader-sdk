@@ -1,6 +1,6 @@
 {
   "_comment": "Generated — do not edit by hand. See generate-spec-fixtures.mjs.",
-  "specification_version": "1.251.0",
+  "specification_version": "1.261.0",
   "endpoint_count": 292,
   "endpoints": {
     "accounts.projects-v2-status": {
@@ -19553,6 +19553,8 @@
             "nextgenProject.updated",
             "nextgenProject.closed",
             "nextgenProject.deleted",
+            "nextgenProject.assigned",
+            "nextgenProject.unassigned",
             "nextgenTask.completed",
             "nextgenTask.created",
             "nextgenTask.deleted",
@@ -19689,6 +19691,8 @@
             "nextgenProject.updated",
             "nextgenProject.closed",
             "nextgenProject.deleted",
+            "nextgenProject.assigned",
+            "nextgenProject.unassigned",
             "nextgenTask.completed",
             "nextgenTask.created",
             "nextgenTask.deleted",

@@ -14,7 +14,8 @@ use McoreServices\TeamleaderSDK\Resources\Other\Accounts;
  *     SDK method   Teamleader::projects()  (alias: Teamleader::nextgenProjects())
  *     API path     projects-v2/projects.*
  *     Webhooks     nextgenProject.created, nextgenProject.updated,
- *                  nextgenProject.closed, nextgenProject.deleted
+ *                  nextgenProject.closed, nextgenProject.deleted,
+ *                  nextgenProject.assigned, nextgenProject.unassigned
  *
  * Reading the webhook names, it is natural to assume `projects()` must be the
  * legacy resource and that some `nextgenProjects()` covers the new system. It is

@@ -10,6 +10,7 @@ use McoreServices\TeamleaderSDK\Resources\Files\Files;
 use McoreServices\TeamleaderSDK\Resources\Other\Accounts;
 use McoreServices\TeamleaderSDK\Resources\Other\CloudPlatforms;
 use McoreServices\TeamleaderSDK\Resources\Other\Migrate;
+use McoreServices\TeamleaderSDK\Resources\Other\Webhooks;
 use McoreServices\TeamleaderSDK\Resources\Templates\MailTemplates;
 use McoreServices\TeamleaderSDK\Tests\ResourceTestCase;
 
@@ -143,5 +144,23 @@ final class OtherPayloadTest extends ResourceTestCase
         $this->expectException(TeamleaderException::class);
 
         $this->resource(Migrate::class)->batchIds('contact', [1]);
+    }
+
+    /**
+     * Specification 1.257.0 added both types; register() and unregister()
+     * threw on them before 3.8.1.
+     */
+    public function test_webhooks_accept_the_project_assignment_types(): void
+    {
+        $types = ['nextgenProject.assigned', 'nextgenProject.unassigned'];
+        $body = ['url' => 'https://example.com/webhook', 'types' => $types];
+
+        $this->resource(Webhooks::class)->register($body['url'], $types);
+        $this->assertLastEndpoint('webhooks.register');
+        $this->assertLastBody($body);
+
+        $this->resource(Webhooks::class)->unregister($body['url'], $types);
+        $this->assertLastEndpoint('webhooks.unregister');
+        $this->assertLastBody($body);
     }
 }
