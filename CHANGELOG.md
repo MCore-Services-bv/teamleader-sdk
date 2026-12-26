@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.8.1] - 2026-12-26
+
+Brought in line with `@teamleader/focus-api-specification` **1.261.0**
+(was 1.251.0). The only change in between that the SDK uses is two new webhook
+types. Closes #18, closes #20.
+
+### Fixed
+
+- **Webhooks: `nextgenProject.assigned` and `nextgenProject.unassigned`**
+  (specification 1.257.0). `webhooks()->register()` and `unregister()` threw
+  on both, and `teamleader:webhooks:sync` treated them as unknown. They are
+  added to `Webhooks::EVENT_TYPES`, with the typed events
+  `NextgenProjectAssigned` and `NextgenProjectUnassigned`. Teamleader sends
+  them when a user or a team is assigned to or unassigned from a project,
+  including automatically, for example through one of the project's tasks.
+  Nothing is registered until you add the types.
+
+### Changed
+
+- The spec pin, the fixtures, `API-list-endpoint-contract.md`, the spec-audit
+  baseline and the API reference move to 1.261.0. No breaking changes.
+
 ## [3.8.0] - 2026-12-14
 
 **Webhooks received for you.** One route serves every connection, each

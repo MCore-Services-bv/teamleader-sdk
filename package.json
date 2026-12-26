@@ -6,7 +6,7 @@
         "spec:fixtures": "node tests/Fixtures/specification/generate-spec-fixtures.mjs"
     },
     "devDependencies": {
-        "@teamleader/focus-api-specification": "1.251.0",
+        "@teamleader/focus-api-specification": "1.261.0",
         "js-yaml": "^5.6.1"
     }
 }

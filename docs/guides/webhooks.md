@@ -303,3 +303,8 @@ Webhook events for the current project system are named `nextgenProject.*`,
 while the SDK resource is `projects()` and the API path is
 `projects-v2/projects.*`. They are the same thing; see the
 [Projects reference page](../reference/projects/projects.md).
+
+`nextgenProject.assigned` and `nextgenProject.unassigned` fire when a user or
+a team is assigned to or unassigned from a project. That includes automatic
+assignment, for example when someone is assigned to one of the project's
+tasks. The payload names the project, not the user or team.
