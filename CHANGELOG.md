@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [3.8.1] - 2026-12-25
+## [3.8.1] - 2026-12-26
 
 Brought in line with `@teamleader/focus-api-specification` **1.261.0**
 (was 1.251.0). The only change in between that the SDK uses is two new webhook
